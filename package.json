@@ -1,0 +1,12 @@
+{
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.6.0"
+  },
+  "devDependencies": {
+    "vercel": "^68.9.0"
+  }
+}
