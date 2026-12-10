@@ -31,7 +31,7 @@ export function validateItem(data) {
         date = "",
     } = data;
 
-    // Required fields
+    // Validate item name
     if (
         typeof name !== "string" ||
         !name.trim() ||
@@ -40,10 +40,12 @@ export function validateItem(data) {
         errors.push("Item name is required and must be under 100 characters.");
     }
 
+    // Validate category
     if (!allowedCategories.includes(category)) {
         errors.push("Select a valid item category.");
     }
 
+    // Validate location
     if (
         typeof location !== "string" ||
         !location.trim() ||
@@ -52,11 +54,12 @@ export function validateItem(data) {
         errors.push("Enter a valid campus location.");
     }
 
+    // Validate status
     if (!allowedStatuses.includes(status)) {
         errors.push("Status must be Lost or Found.");
     }
 
-    // Optional fields
+    // Validate optional description
     if (
         typeof description !== "string" ||
         description.length > 1000
@@ -64,6 +67,7 @@ export function validateItem(data) {
         errors.push("Description must be under 1000 characters.");
     }
 
+    // Validate optional color
     if (
         typeof color !== "string" ||
         color.length > 50
@@ -71,6 +75,7 @@ export function validateItem(data) {
         errors.push("Colour must be under 50 characters.");
     }
 
+    // Validate optional date
     if (
         date &&
         (
